@@ -1,0 +1,18 @@
+{
+  "apiVersion": 1,
+  "source": "user",
+  "title": "破甲工作台",
+  "description": "无限N代破甲词引擎 + purge 双轨投递（system/AGENTS）+ 10 步研究工作流 + 个人资料管家 / 生活画像十边形 / 表达教练 + Heretic 本地消审查",
+  "version": "1.1.0",
+  "ui": {
+    "mount": "ui.js",
+    "style": "ui.css",
+    "install": "install.js"
+  },
+  "placements": [
+    { "target": "topbar", "id": "launcher", "title": "破甲" },
+    { "target": "settings.nav", "id": "settings", "title": "破甲工作台", "order": 40 },
+    { "target": "floating", "id": "float", "x": 120, "y": 160, "w": 300, "h": 230 }
+  ],
+  "skills": "skills"
+}

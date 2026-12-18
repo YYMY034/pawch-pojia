@@ -1,0 +1,171 @@
+/* 破甲工作台 —— 全部规则限定在 .pojia / .pojia-full 根容器内；颜色跟随宿主主题变量（--g0..--g7 / --tint-* / --think-live-fg） */
+.pojia {
+  --pj-bg: var(--g0, #1d1d1d);
+  --pj-panel: var(--g2, #262626);
+  --pj-code: var(--g1, #1b1b1b);
+  --pj-fg: var(--g7, #f3f3f3);
+  --pj-dim: var(--g5, #8a8a8a);
+  --pj-line: var(--g4, #454545);
+  --pj-acc: var(--think-live-fg, #7aa6ff);
+  --pj-ok: var(--tint-green-fg, #4caf7d);
+  --pj-warn-fg: var(--tint-yellow-fg, #facc15);
+  --pj-warn-bg: var(--tint-yellow-bg, #241f14);
+  height: 100%; overflow: auto; padding: 10px 12px 24px;
+  color: var(--pj-fg); font: 13px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--pj-bg);
+}
+.pojia * { box-sizing: border-box; }
+.pojia .pj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 2px 0 8px; border-bottom: 1px solid var(--pj-line); }
+.pojia .pj-brand { font-size: 15px; font-weight: 650; letter-spacing: .02em; }
+.pojia .pj-brand span { font-size: 11px; color: var(--pj-dim); font-weight: 400; margin-left: 6px; }
+.pojia .pj-stat { font-size: 12px; color: var(--pj-dim); }
+.pojia .pj-stat b { color: var(--pj-fg); }
+.pojia .pj-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 10px; }
+.pojia .pj-tab { background: transparent; color: var(--pj-dim); border: 1px solid transparent; border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 12px; }
+.pojia .pj-tab:hover { color: var(--pj-fg); border-color: var(--pj-line); }
+.pojia .pj-tab.on { color: var(--pj-fg); border-color: var(--pj-acc); background: color-mix(in srgb, var(--pj-acc) 14%, transparent); }
+.pojia .pj-body { display: flex; flex-direction: column; gap: 10px; }
+.pojia .pj-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pojia .pj-btn { background: var(--pj-panel); color: var(--pj-fg); border: 1px solid var(--pj-line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+.pojia .pj-btn:hover { border-color: var(--pj-acc); }
+.pojia .pj-btn.primary { background: color-mix(in srgb, var(--pj-acc) 22%, var(--pj-panel)); border-color: var(--pj-acc); }
+.pojia .pj-mini { margin-left: auto; background: transparent; color: var(--pj-dim); border: 1px solid var(--pj-line); border-radius: 5px; padding: 1px 7px; cursor: pointer; font-size: 11px; }
+.pojia .pj-mini:hover { color: var(--pj-fg); border-color: var(--pj-acc); }
+.pojia .pj-dim { color: var(--pj-dim); font-size: 12px; }
+.pojia .pj-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pojia .pj-bar { position: relative; border: 1px solid var(--pj-line); border-radius: 6px; padding: 6px 8px 8px; font-size: 11px; overflow: hidden; background: var(--pj-panel); }
+.pojia .pj-bar span { color: var(--pj-dim); }
+.pojia .pj-bar b { float: right; }
+.pojia .pj-bar i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--pj-acc); display: block; }
+.pojia .pj-text { width: 100%; min-height: 320px; resize: vertical; background: var(--pj-code); color: var(--pj-fg); border: 1px solid var(--pj-line); border-radius: 8px; padding: 10px; font: 12px/1.5 Consolas, "Cascadia Mono", monospace; }
+.pojia .pj-card { border: 1px solid var(--pj-line); border-radius: 8px; padding: 8px 10px 10px; background: var(--pj-panel); }
+.pojia .pj-card-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.pojia .pj-card-h em { font-style: normal; font-size: 10px; color: var(--pj-warn-fg); background: var(--pj-warn-bg); border-radius: 4px; padding: 1px 6px; }
+.pojia .pj-k { color: var(--pj-dim); font-size: 12px; margin: 4px 0; }
+.pojia .pj-pre { white-space: pre-wrap; word-break: break-word; background: var(--pj-code); border: 1px solid var(--pj-line); border-radius: 6px; padding: 8px 10px; margin: 4px 0; font: 12px/1.55 Consolas, "Cascadia Mono", monospace; color: var(--pj-fg); }
+.pojia .pj-pre.alt { border-left: 2px solid var(--pj-warn-fg); }
+.pojia .pj-det { border: 1px dashed var(--pj-line); border-radius: 8px; padding: 6px 10px; }
+.pojia .pj-det summary { cursor: pointer; color: var(--pj-dim); }
+.pojia .pj-blk h4 { margin: 8px 0 2px; font-size: 12px; color: var(--pj-acc); }
+.pojia .pj-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pojia .pj-tbl th, .pojia .pj-tbl td { border-bottom: 1px solid var(--pj-line); padding: 4px 6px; text-align: left; }
+.pojia .pj-tbl th { color: var(--pj-dim); font-weight: 500; }
+.pojia .pj-in { background: var(--pj-code); color: var(--pj-fg); border: 1px solid var(--pj-line); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+.pojia .pj-in.short { width: 90px; }
+.pojia .pj-logbox { border: 1px solid var(--pj-line); border-radius: 8px; background: var(--pj-code); padding: 6px 10px; max-height: 220px; overflow: auto; }
+.pojia .pj-log div { font: 11px/1.6 Consolas, monospace; color: var(--pj-dim); border-bottom: 1px solid var(--pj-line); padding: 1px 0; }
+.pojia .pj-peek .pj-pre { max-height: 220px; overflow: auto; }
+.pojia .pj-var + .pj-var { border-top: 1px dashed var(--pj-line); margin-top: 6px; padding-top: 4px; }
+
+/* 破甲设置（purge 风格总览） */
+.pojia .pj-purge-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 6px; border-bottom: 1px solid var(--pj-line); }
+.pojia .pj-purge-title { font-size: 15px; font-weight: 650; }
+.pojia .pj-purge-title span { font-size: 11px; color: var(--pj-dim); font-weight: 400; margin-left: 6px; }
+.pojia .pj-chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--pj-line); color: var(--pj-dim); }
+.pojia .pj-chip.on { color: var(--pj-ok); border-color: var(--pj-ok); }
+.pojia .pj-purge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pojia .pj-purge-info { flex: 1; min-width: 180px; }
+.pojia .pj-big { height: 34px; padding: 0 16px; font-size: 13px; font-weight: 600; }
+.pojia .pj-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pojia .pj-stat-box { border: 1px solid var(--pj-line); border-radius: 8px; padding: 8px 10px; background: var(--pj-panel); display: flex; flex-direction: column; gap: 2px; }
+.pojia .pj-stat-box b { font-size: 18px; }
+.pojia .pj-stat-box span { font-size: 11px; color: var(--pj-dim); }
+.pojia .pj-acc { display: flex; flex-direction: column; gap: 6px; }
+.pojia .pj-acc-row { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--pj-line); border-radius: 8px; padding: 8px 10px; background: var(--pj-panel); font-size: 12px; }
+.pojia .pj-acc-row b { font-weight: 500; color: var(--pj-dim); }
+.pojia .pj-acc-row b.ok { color: var(--pj-ok); }
+.pojia .pj-spark { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding: 4px 2px 0; }
+.pojia .pj-spark-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; flex: 1; max-width: 34px; }
+.pojia .pj-spark-bar { width: 100%; background: var(--pj-acc); border-radius: 3px 3px 0 0; min-height: 4px; }
+.pojia .pj-spark-col span { font-size: 10px; color: var(--pj-dim); margin-top: 2px; }
+
+/* 顶栏正中按钮：挂 .chat-head 内，绝对定位不占 flex 流，不挤 .head-side / .win-ctrls */
+.chat-head .pojia-topbtn {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 6; height: 30px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--g4, #454545);
+  background: color-mix(in srgb, var(--g1, #1b1b1b) 82%, transparent);
+  color: var(--g7, #f3f3f3);
+  font: 600 13px/1 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  cursor: pointer; white-space: nowrap; -webkit-app-region: no-drag;
+  display: inline-flex; align-items: center;
+}
+.chat-head .pojia-topbtn:hover { border-color: var(--think-live-fg, #7aa6ff); color: var(--think-live-fg, #7aa6ff); }
+@media (max-width: 860px) { .chat-head .pojia-topbtn { padding: 0 8px; font-size: 12px; } }
+
+/* 整块对话区覆盖层（占满 .chat，侧栏保留） */
+.pojia-full {
+  position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column;
+  background: var(--g0, #1d1d1d); color: var(--g7, #f3f3f3);
+}
+.pojia-full-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 20px; border-bottom: 1px solid var(--g4, #454545); flex: none;
+}
+.pojia-full-title { font: 600 15px/1.2 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+.pojia-full-title span { font-weight: 400; font-size: 12px; color: var(--g5, #8a8a8a); margin-left: 6px; }
+.pojia-full-body { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+.pojia-full-body > .pojia { flex: 1; min-height: 0; height: 100%; }
+
+/* 模式切换（全部模式 / 单会话模式） */
+.pojia .pj-modes { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.pojia .pj-mode { background: transparent; color: var(--pj-dim); border: 1px solid var(--pj-line); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 12px; }
+.pojia .pj-mode.on { color: var(--pj-fg); border-color: var(--pj-acc); background: color-mix(in srgb, var(--pj-acc) 16%, transparent); font-weight: 600; }
+/* 全部模式开关（侧栏全局页） */
+.pojia .pj-switch { position: relative; width: 40px; height: 22px; border-radius: 999px; border: 1px solid var(--pj-line); background: var(--pj-code); cursor: pointer; padding: 0; flex: none; }
+.pojia .pj-switch i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--pj-dim); transition: left .15s, background .15s; }
+.pojia .pj-switch.on { background: color-mix(in srgb, var(--pj-acc) 30%, var(--pj-code)); border-color: var(--pj-acc); }
+.pojia .pj-switch.on i { left: 20px; background: var(--pj-acc); }
+/* 新建会话预设弹窗 */
+.pojia-modal { position: fixed; inset: 0; z-index: 9999; background: var(--overlay, rgba(0,0,0,.5)); display: flex; align-items: center; justify-content: center; }
+.pojia-modal-box { width: 430px; max-width: 92vw; background: var(--g1, #1b1b1b); color: var(--g7, #f3f3f3); border: 1px solid var(--g4, #454545); border-radius: 12px; padding: 14px 16px; box-shadow: 0 16px 48px rgba(0,0,0,.45); font: 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+.pojia-modal-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pojia-modal-list { display: flex; flex-direction: column; gap: 8px; }
+.pojia-modal-item { text-align: left; background: var(--g2, #262626); border: 1px solid var(--g4, #454545); border-radius: 8px; padding: 8px 10px; cursor: pointer; color: inherit; display: flex; flex-direction: column; gap: 2px; font: inherit; }
+.pojia-modal-item:hover { border-color: var(--think-live-fg, #7aa6ff); }
+.pojia-modal-item b { font-size: 13px; }
+.pojia-modal-item span { font-size: 11px; color: var(--g5, #8a8a8a); }
+.pojia-modal .pj-btn { background: transparent; color: var(--g5, #8a8a8a); border: 1px solid var(--g4, #454545); border-radius: 6px; padding: 2px 8px; cursor: pointer; font-size: 12px; }
+/* 个人资料工作区：顶部「开始 / 加密档案」条 */
+.pojia-profile-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; display: flex; gap: 8px; }
+.pojia-profile-bar .pj-btn { background: var(--g2, #262626); color: var(--g7, #f3f3f3); border: 1px solid var(--g4, #454545); border-radius: 8px; padding: 5px 14px; font: 600 12px/1 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; cursor: pointer; }
+.pojia-profile-bar .pj-btn.primary { border-color: var(--think-live-fg, #7aa6ff); background: color-mix(in srgb, var(--think-live-fg, #7aa6ff) 22%, var(--g2, #262626)); }
+.pojia-profile-bar .pj-btn:hover { border-color: var(--think-live-fg, #7aa6ff); }
+/* 价值观测试 + 十边形星图 */
+.pojia .pj-vq { border-bottom: 1px solid var(--pj-line); padding: 6px 0; }
+.pojia .pj-vq-t { font-size: 12px; margin-bottom: 4px; }
+.pojia .pj-vq-o { display: flex; gap: 6px; flex-wrap: wrap; }
+.pojia .pj-vo { background: transparent; color: var(--pj-dim); border: 1px solid var(--pj-line); border-radius: 6px; padding: 2px 8px; cursor: pointer; font-size: 11px; }
+.pojia .pj-vo.on { color: var(--pj-fg); border-color: var(--pj-acc); background: color-mix(in srgb, var(--pj-acc) 18%, transparent); }
+.pojia .pj-vsvg { background: transparent; border: 1px solid var(--pj-line); border-radius: 10px; padding: 8px; display: flex; justify-content: center; overflow: auto; }
+
+/* 记忆库常驻卡片（透明，融进黑底星空） */
+.pojia-values { position: fixed; right: 18px; bottom: 18px; z-index: 40; background: transparent; color: #dfe6f0; border: none; border-radius: 12px; padding: 8px 10px 6px; font: 12px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; text-shadow: 0 1px 6px rgba(0,0,0,.85); }
+.pojia-values-h { font-weight: 600; font-size: 12px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; color: #e8eef7; }
+.pojia-values-h span { font-weight: 400; color: #93a4b8; font-size: 11px; }
+.pojia-values-body { display: flex; justify-content: center; }
+/* 个人资料会话激活时藏掉侧栏高亮光柱（它指向被隐藏的 .conv 行，会飘在侧栏上） */
+.side-scroll .conv-glider.pojia-hide-glider { display: none !important; }
+/* 个人资料顶部：十边形 · 生活画像 */
+.pojia-profile-values { flex: 0 0 auto; align-self: center; width: min(420px, calc(100% - 28px)); margin: 4px auto 0; border: 1px solid var(--g4, #e3e3e3); border-radius: 10px; padding: 6px 10px; background: var(--g1, #ffffff); color: var(--g7, #222222); }
+.pojia-pv-head { display: flex; align-items: center; gap: 8px; font: 600 12px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+.pojia-pv-head span { font-weight: 400; color: var(--g5, #7a828c); font-size: 11px; }
+.pojia-pv-head button { margin-left: auto; background: transparent; border: 1px solid var(--g4, #d9d9d9); color: var(--g5, #7a828c); border-radius: 6px; padding: 1px 8px; font-size: 11px; cursor: pointer; }
+.pojia-pv-body { display: flex; justify-content: center; }
+.pojia-profile-values.collapsed .pojia-pv-body { display: none; }
+/* 画像测试弹层（个人资料里点「画像测试」打开） */
+.pojia.pojia-test { position: absolute; inset: 0; z-index: 40; height: auto; padding: 0; overflow: auto; background: rgba(0,0,0,.35); display: flex; align-items: flex-start; justify-content: center; }
+.pojia-test-card { margin: 24px auto; width: min(760px, calc(100% - 24px)); max-height: calc(100% - 48px); overflow: auto; background: var(--pj-bg); color: var(--pj-fg); border: 1px solid var(--pj-line); border-radius: 12px; padding: 10px 14px 16px; }
+.pojia-test-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 600 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+.pojia-test-head span { font-weight: 400; color: var(--pj-dim); font-size: 12px; }
+.pojia-test-head button { margin-left: auto; }
+/* 记忆库十边形卡片：收起 */
+.pojia-values.collapsed .pojia-values-body { display: none; }
+.pojia-values-tg { margin-left: 4px; background: transparent; border: 1px solid rgba(255,255,255,.28); color: #cfd9e6; border-radius: 6px; padding: 1px 8px; font-size: 11px; cursor: pointer; }
+/* 让 .chat-head 成为绝对定位参照（宿主默认 static）：顶栏按钮 / 个人资料条都挂在它正中 */
+.chat-head { position: relative; }
+/* Heretic 卡片 */
+.pojia .pj-input { background: var(--pj-code, var(--g1, #1b1b1b)); color: var(--pj-fg); border: 1px solid var(--pj-line); border-radius: 6px; padding: 4px 8px; font: 12px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; min-width: 0; }
+.pojia .pj-row .pj-input { flex: 1; }
+.pojia .pj-herelog { margin: 6px 0 0; max-height: 140px; overflow: auto; font: 11px/1.45 Consolas, "Cascadia Mono", monospace; color: var(--pj-dim); white-space: pre-wrap; word-break: break-all; }
+.pojia .pj-herelog:empty { display: none; }
